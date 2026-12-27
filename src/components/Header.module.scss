@@ -1,9 +1,43 @@
+@use "./breakpoints.scss" as breakpoints;
+
 /* The menu floats at the bottom; the empty space beside it stays clickable. */
 .position {
-    bottom: var(--static-space-24);
+    bottom: var(--static-space-16);
     pointer-events: none;
 
     > * {
         pointer-events: auto;
+    }
+}
+
+/* 58px tall: 44px buttons, 6px of padding and the border */
+.capsule {
+    padding: 6px;
+    border-radius: 999px;
+
+    a,
+    button {
+        height: 44px;
+        min-width: 44px;
+        border-radius: 999px;
+    }
+
+    a {
+        padding: 0 24px;
+
+        > div {
+            font-size: 14px;
+        }
+    }
+
+    /* Icon-only buttons are round */
+    button {
+        padding: 0;
+    }
+}
+
+@media (max-width: breakpoints.$s) {
+    .capsule a {
+        padding: 0;
     }
 }

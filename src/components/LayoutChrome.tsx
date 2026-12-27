@@ -62,7 +62,7 @@ export function LayoutChrome({ children }: { children: React.ReactNode }) {
         </Flex>
       </Flex>
       {/* Room for the menu, which floats over the bottom of the page */}
-      <Flex fillWidth minHeight="80" />
+      <Flex fillWidth minHeight="104" />
     </>
   );
 }

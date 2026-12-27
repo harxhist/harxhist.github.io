@@ -11,7 +11,7 @@ export function Header() {
 
   return (
     <>
-      <Fade fillWidth position="fixed" bottom="0" to="top" height="80" zIndex={9} />
+      <Fade fillWidth position="fixed" bottom="0" to="top" height="104" zIndex={9} />
       <Row
         fitHeight
         className={styles.position}
@@ -24,11 +24,10 @@ export function Header() {
         data-border="rounded"
       >
         <Row
+          className={styles.capsule}
           background="page"
           border="neutral-alpha-weak"
-          radius="m-4"
           shadow="l"
-          padding="4"
           horizontal="center"
           zIndex={1}
         >
