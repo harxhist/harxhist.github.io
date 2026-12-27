@@ -27,5 +27,5 @@ await writeFile("public/favicon.ico", Buffer.concat([head, png]));
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#0b0b0c"/>
 <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><text x="90" y="300" font-size="112" font-weight="700" letter-spacing="-3" fill="#fff">Harsh Rajput</text>
 <text x="94" y="372" font-size="46" fill="#9b9ba1">Backend Engineer</text>
-<text x="94" y="540" font-size="30" fill="#5cc8f5">harxhist.github.io</text></g></svg>`;
+<text x="94" y="540" font-size="30" fill="#5cc8f5">har.sh10.in</text></g></svg>`;
 await sharp(Buffer.from(og)).png().toFile("public/og.png");
