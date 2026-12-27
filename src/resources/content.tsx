@@ -5,7 +5,7 @@ const person: Person = {
   lastName: "Rajput",
   name: "Harsh Rajput",
   role: "Backend Engineer",
-  avatar: "/images/avatar.jpg",
+  avatar: "/images/profile.jpg",
   email: "harxhist@gmail.com",
   location: "Bangalore, India",
   languages: ["English", "Hindi"],
