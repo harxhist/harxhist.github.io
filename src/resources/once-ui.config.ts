@@ -8,7 +8,7 @@ import {
   StyleConfig,
 } from "@/types";
 
-const baseURL: string = "https://har.sh10.in";
+const baseURL: string = "https://harxhist.github.io";
 
 const routes: RoutesConfig = {
   "/": true,
