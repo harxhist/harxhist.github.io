@@ -11,7 +11,15 @@ export function Header() {
 
   return (
     <>
-      <Fade fillWidth position="fixed" bottom="0" to="top" height="104" zIndex={9} />
+      <Fade
+        fillWidth
+        position="fixed"
+        bottom="0"
+        to="top"
+        height="104"
+        zIndex={9}
+        style={{ pointerEvents: "none" }}
+      />
       <Row
         fitHeight
         className={styles.position}

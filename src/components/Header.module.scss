@@ -19,7 +19,18 @@
     button {
         height: 44px;
         min-width: 44px;
+        position: relative;
         border-radius: 999px;
+        /* A click that slips a few pixels stays a click instead of dragging the link */
+        -webkit-user-drag: none;
+        touch-action: manipulation;
+
+        /* Clicks in the capsule's padding, above or below a button, count too */
+        &::after {
+            content: "";
+            position: absolute;
+            inset: -7px -3px;
+        }
     }
 
     a {
