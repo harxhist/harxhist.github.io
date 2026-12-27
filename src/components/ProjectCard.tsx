@@ -15,6 +15,7 @@ interface ProjectCardProps {
   priority?: boolean;
   images: string[];
   poster?: string;
+  loop?: boolean;
   title: string;
   content: string;
   description: string;
@@ -26,6 +27,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   href,
   images = [],
   poster,
+  loop,
   priority,
   title,
   content,
@@ -40,6 +42,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           src={images[0]}
           alt={title}
           poster={poster}
+          loop={loop}
           priority={priority}
           radius="var(--radius-l, 12px)"
         />

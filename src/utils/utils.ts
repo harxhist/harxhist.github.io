@@ -18,6 +18,8 @@ type Metadata = {
   images: string[];
   /** Poster image URL for video hero (e.g. first frame) */
   poster?: string;
+  /** Play the video silently on a loop, like a GIF */
+  loop?: boolean;
   tag?: string;
   team: Team[];
   link?: string;
@@ -49,6 +51,7 @@ function readMDXFile(filePath: string) {
     image: data.image || "",
     images: data.images || [],
     poster: data.poster || undefined,
+    loop: data.loop === true,
     tag: data.tag || [],
     team: data.team || [],
     link: data.link || "",

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 
 const VIDEO_EXT = /\.(mp4|webm|ogg)(\?|$)/i;
@@ -22,6 +23,8 @@ export interface OptimizedMediaProps {
   onError?: (err: unknown) => void;
   /** For video: poster image URL to show before play */
   poster?: string;
+  /** For video: play silently on a loop, like a GIF, unless the visitor prefers reduced motion */
+  loop?: boolean;
   /** Extra class for the wrapper */
   className?: string;
   /** Border radius - applied as style */
@@ -41,10 +44,19 @@ export function OptimizedMedia({
   onLoadingComplete,
   onError,
   poster,
+  loop = false,
   className,
   radius = "var(--radius-m, 8px)",
   style,
 }: OptimizedMediaProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (!loop || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Browsers may refuse to autoplay; the controls still work.
+    videoRef.current?.play().catch(() => {});
+  }, [loop]);
+
   if (isVideo(src)) {
     return (
       <div
@@ -59,6 +71,9 @@ export function OptimizedMedia({
         }}
       >
         <video
+          ref={videoRef}
+          loop={loop}
+          muted={loop}
           src={src}
           poster={poster}
           preload={poster ? "none" : "metadata"}

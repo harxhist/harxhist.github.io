@@ -123,6 +123,7 @@ export default async function Project({
           src={post.metadata.images[0]}
           sizes="(max-width: 960px) 100vw, 960px"
           poster={post.metadata.poster}
+          loop={post.metadata.loop}
         />
       )}
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs">

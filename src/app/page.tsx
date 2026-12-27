@@ -49,11 +49,6 @@ export default function CvPage() {
       display: cv.technical.display,
       items: cv.technical.skills.map((skill) => skill.title),
     },
-    {
-      title: cv.achievements.title,
-      display: true,
-      items: [],
-    },
   ];
   return (
     <Column maxWidth="m">
@@ -218,7 +213,7 @@ export default function CvPage() {
               <Heading as="h2" onBackground="brand-weak" id={cv.work.title} variant="display-strong-s" marginBottom="s">
                 {cv.work.title}
               </Heading>
-              <Column fillWidth gap="l" marginBottom="0">
+              <Column fillWidth gap="l" marginBottom="40">
                 {cv.work.experiences.map((experience, index) => (
                   <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
                     <Row fillWidth horizontal="between" vertical="end" marginBottom="0">
@@ -229,22 +224,9 @@ export default function CvPage() {
                         {experience.timeframe}
                       </Text>
                     </Row>
-                    <Text variant="body-default-s" onBackground="neutral-weak" marginBottom="s">
+                    <Text variant="body-default-s" onBackground="neutral-weak">
                       {experience.role}
                     </Text>
-                    <Column as="ul" gap="8" marginBottom="m">
-                      {experience.achievements.map(
-                        (achievement: React.ReactNode, index: number) => (
-                          <Text
-                            as="li"
-                            variant="body-default-s"
-                            key={`${experience.company}-${index}`}
-                          >
-                            {achievement}
-                          </Text>
-                        ),
-                      )}
-                    </Column>
                     {experience.images && experience.images.length > 0 && (
                       <Row fillWidth paddingTop="s" paddingLeft="40" gap="2" wrap>
                         {experience.images.map((image, index) => (
@@ -349,23 +331,6 @@ export default function CvPage() {
               </Column>
             </>
           )}
-          <Heading
-            as="h2"
-            onBackground="brand-weak"
-            id={cv.achievements.title}
-            variant="display-strong-s"
-            marginTop="xl"
-            marginBottom="m"
-          >
-            {cv.achievements.title}
-          </Heading>
-          <Column as="ul" gap="8">
-            {cv.achievements.items.map((item) => (
-              <Text as="li" variant="body-default-s" key={item}>
-                {item}
-              </Text>
-            ))}
-          </Column>
         </Column>
       </Row>
     </Column>

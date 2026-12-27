@@ -51,7 +51,6 @@ export interface Cv extends BasePageConfig {
       company: string;
       timeframe: string;
       role: string;
-      achievements: React.ReactNode[];
       images?: Array<{
         src: string;
         alt: string;
@@ -85,10 +84,6 @@ export interface Cv extends BasePageConfig {
         height: number;
       }>;
     }>;
-  };
-  achievements: {
-    title: string;
-    items: string[];
   };
 }
 

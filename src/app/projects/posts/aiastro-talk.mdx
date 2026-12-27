@@ -1,0 +1,30 @@
+---
+title: "AIastro.talk"
+publishedAt: "2026-12-27"
+summary: "An AI Vedic astrology platform with real-time chat, birth charts and reports. I'm the founding engineer."
+images:
+  - "/images/aiastro-talk.mp4"
+poster: "/images/aiastro-talk-poster.jpg"
+loop: true
+link: "https://aiastro.talk"
+---
+
+## Overview
+
+AIastro.talk answers astrology questions using the user's own birth chart. It offers AI chat, free kundli and horoscope tools, and detailed reports, in English and Hindi.
+
+I have been the founding engineer since August 2025.
+
+## What I Built
+
+- **Prepaid wallet** – Go and PostgreSQL, with idempotency keys so a retry never charges twice.
+- **Real-time AI chat** – Answers stream over SSE. A prototype load test handled 2,500+ concurrent streams with a 70ms p95 screen-load latency.
+- **AI failover** – If one provider fails, requests move to the next: Vercel AI Gateway, Gemini, then Groq. OpenTelemetry traces the calls.
+- **API gateway** – Apache APISIX is the single entry point for Google login, route-level authorization, TLS and load balancing.
+- **Cost control** – Per-request LLM cost limits and usage-based pricing.
+
+## Links
+
+- [Website](https://aiastro.talk)
+- [Pricing](https://aiastro.talk/pricing)
+- [Blog](https://aiastro.talk/blog)
