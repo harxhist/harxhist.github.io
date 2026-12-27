@@ -50,10 +50,6 @@ const cv: Cv = {
   title: `${person.name} – ${person.role}`,
   description:
     "Backend engineer specializing in distributed systems and high-throughput infrastructure.",
-  tableOfContent: {
-    display: true,
-    subItems: false,
-  },
   avatar: {
     display: true,
   },

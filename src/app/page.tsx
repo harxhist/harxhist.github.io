@@ -13,7 +13,6 @@ import {
 } from "@once-ui-system/core";
 import { baseURL, cv, person, social } from "@/resources";
 import { OptimizedMedia } from "@/components";
-import TableOfContents from "@/components/cv/TableOfContents";
 import styles from "@/components/cv/cv.module.scss";
 import React from "react";
 
@@ -28,28 +27,6 @@ export async function generateMetadata() {
 }
 
 export default function CvPage() {
-  const structure = [
-    {
-      title: cv.intro.title,
-      display: cv.intro.display,
-      items: [],
-    },
-    {
-      title: cv.work.title,
-      display: cv.work.display,
-      items: cv.work.experiences.map((experience) => experience.company),
-    },
-    {
-      title: cv.studies.title,
-      display: cv.studies.display,
-      items: cv.studies.institutions.map((institution) => institution.name),
-    },
-    {
-      title: cv.technical.title,
-      display: cv.technical.display,
-      items: cv.technical.skills.map((skill) => skill.title),
-    },
-  ];
   return (
     <Column maxWidth="m">
       <Schema
@@ -65,18 +42,6 @@ export default function CvPage() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      {cv.tableOfContent.display && (
-        <Column
-          left="0"
-          style={{ top: "50%", transform: "translateY(-50%)" }}
-          position="fixed"
-          paddingLeft="24"
-          gap="32"
-          s={{ hide: true }}
-        >
-          <TableOfContents structure={structure} cv={cv} />
-        </Column>
-      )}
       <Row fillWidth s={{ direction: "column"}} horizontal="center">
         {cv.avatar.display && (
           <Column

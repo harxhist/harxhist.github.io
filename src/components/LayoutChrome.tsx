@@ -6,7 +6,7 @@ import {
   opacity,
   SpacingToken,
 } from "@once-ui-system/core";
-import { Header, Footer } from "@/components";
+import { Header } from "@/components";
 import { effects } from "@/resources";
 
 export function LayoutChrome({ children }: { children: React.ReactNode }) {
@@ -61,7 +61,8 @@ export function LayoutChrome({ children }: { children: React.ReactNode }) {
           {children}
         </Flex>
       </Flex>
-      <Footer />
+      {/* Room for the menu, which floats over the bottom of the page */}
+      <Flex fillWidth minHeight="80" />
     </>
   );
 }

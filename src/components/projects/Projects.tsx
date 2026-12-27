@@ -32,7 +32,6 @@ export function Projects({ range, exclude }: ProjectsProps) {
           href={`/projects/${post.slug}`}
           images={post.metadata.images}
           poster={post.metadata.poster}
-          loop={post.metadata.loop}
           title={post.metadata.title}
           description={post.metadata.summary}
           content={post.content}

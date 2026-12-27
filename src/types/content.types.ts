@@ -28,10 +28,6 @@ export interface BasePageConfig {
 }
 
 export interface Cv extends BasePageConfig {
-  tableOfContent: {
-    display: boolean;
-    subItems: boolean;
-  };
   avatar: {
     display: boolean;
   };

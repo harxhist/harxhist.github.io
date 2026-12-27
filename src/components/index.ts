@@ -1,5 +1,4 @@
 export { Header } from "@/components/Header";
-export { Footer } from "@/components/Footer";
 export { LayoutChrome } from "@/components/LayoutChrome";
 export { ProjectCard } from "@/components/ProjectCard";
 export { Providers } from "@/components/Providers";
