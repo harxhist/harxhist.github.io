@@ -1,33 +1,16 @@
-import { getMusings } from "@/lib/musings";
-import { getPosts } from "@/utils/utils";
-import { baseURL, routes as routesConfig } from "@/resources";
+import type { MetadataRoute } from "next";
+import { getPosts } from "@/lib/posts";
+import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-export default async function sitemap() {
-  const blogs = getPosts(["src", "app", "blog", "posts"]).map((post) => ({
-    url: `${baseURL}/blog/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
-  }));
-
-  const musingPosts = getMusings().map((post) => ({
-    url: `${baseURL}/musings/${post.slug}`,
-    lastModified: post.metadata.publishedAt ?? new Date().toISOString().split("T")[0],
-  }));
-
-  const projectPosts = getPosts(["src", "app", "projects", "posts"]).map((post) => ({
-    url: `${baseURL}/projects/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
-  }));
-
-  const activeRoutes = Object.keys(routesConfig).filter(
-    (route) => routesConfig[route as keyof typeof routesConfig],
+export default function sitemap(): MetadataRoute.Sitemap {
+  const pages = ["/", "/cv/", "/projects/", "/blog/"].map((path) => ({ url: site.url + path }));
+  const posts = (["blog", "projects"] as const).flatMap((kind) =>
+    getPosts(kind).map((post) => ({
+      url: `${site.url}/${kind}/${post.slug}/`,
+      lastModified: post.publishedAt,
+    })),
   );
-
-  const routes = activeRoutes.map((route) => ({
-    url: `${baseURL}${route !== "/" ? route : ""}`,
-    lastModified: new Date().toISOString().split("T")[0],
-  }));
-
-  return [...routes, ...blogs, ...musingPosts, ...projectPosts];
+  return [...pages, ...posts];
 }

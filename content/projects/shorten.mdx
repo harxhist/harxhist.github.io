@@ -1,0 +1,82 @@
+---
+title: "Shorten"
+publishedAt: "2025-01-10"
+summary: "A clean and free web service that lets users summarize webpages by simply prepending the URL with sh10.in/."
+image: "/images/Shorten.webp"
+link: "https://sh10.in"
+---
+
+## Overview
+
+Shorten is a clean and a free web service that lets users summarize webpages by simply prepending that URL with `sh10.in/`
+
+## Functionalities
+
+### Web crawler & summarizer
+Extract content from given URL and turn it into clean, structured markdown summary of 150-200 words via Groq AI.
+
+### Text-to-speech
+Generates text-to-speech audio which users can listen to using AWS Polly over WebSockets with word-level sync and on-page highlighting.
+
+### Apple Shortcut
+Provides users an apple shortcut that gives functionality to summarize.
+
+### Storage & object store
+PostgreSQL for metadata and analytics, MinIO for object storage.
+
+### Observability
+Latency and traffic monitoring with PostgreSQL and Google Analytics.
+
+## Tech Stack
+
+<Table>
+  <thead>
+    <tr>
+      <th>Layer</th>
+      <th>Technology</th>
+      <th>Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Frontend</td>
+      <td>Next.js (React)</td>
+      <td>Catch-all routing, UI rendering, and session management</td>
+    </tr>
+    <tr>
+      <td>Backend</td>
+      <td>Go</td>
+      <td>High-concurrency processing, WebSocket handling, and API integration</td>
+    </tr>
+    <tr>
+      <td>AI/LLM</td>
+      <td>Groq</td>
+      <td>Rapid text summarization using Large Language Models</td>
+    </tr>
+    <tr>
+      <td>Speech</td>
+      <td>AWS Polly</td>
+      <td>Generating high-quality audio and speech-mark data for synchronization</td>
+    </tr>
+    <tr>
+      <td>Storage</td>
+      <td>MinIO / S3</td>
+      <td>Object storage for cleaned text, summaries, and audio files</td>
+    </tr>
+    <tr>
+      <td>Database</td>
+      <td>PostgreSQL</td>
+      <td>Metadata storage for requests, feedback, and analytics</td>
+    </tr>
+    <tr>
+      <td>Proxy</td>
+      <td>Caddy</td>
+      <td>TLS termination and routing for the frontend and backend services</td>
+    </tr>
+  </tbody>
+</Table>
+
+
+## Architecture
+
+![Architecture diagram of Shorten](/images/Components.svg)

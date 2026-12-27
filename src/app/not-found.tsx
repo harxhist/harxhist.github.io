@@ -1,15 +1,25 @@
-import { Column, Heading, Text } from "@once-ui-system/core";
+import Link from "next/link";
+import { DotMatrix } from "@/components/DotMatrix";
+import { Shell } from "@/components/Shell";
+
+export const metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <Column as="section" fill center paddingBottom="160">
-      <Text marginBottom="s" variant="display-strong-xl">
-        404
-      </Text>
-      <Heading marginBottom="l" variant="display-default-xs">
-        Page Not Found
-      </Heading>
-      <Text onBackground="neutral-weak">The page you are looking for does not exist.</Text>
-    </Column>
+    <Shell>
+      <section className="panel hero compact">
+        <h1>
+          <DotMatrix text="404" />
+        </h1>
+        <div className="hero-foot">
+          <p className="lead">This page doesn&apos;t exist, or it has been removed.</p>
+          <p className="buttons">
+            <Link className="button primary" href="/">
+              Go to the home page
+            </Link>
+          </p>
+        </div>
+      </section>
+    </Shell>
   );
 }
