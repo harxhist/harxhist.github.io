@@ -1,123 +1,122 @@
-import Link from "next/link";
-import { DotMatrix } from "@/components/DotMatrix";
-import { JsonLd } from "@/components/JsonLd";
-import { PostList } from "@/components/PostList";
-import { ProjectList } from "@/components/ProjectList";
-import { Shell } from "@/components/Shell";
-import { pageMetadata } from "@/lib/metadata";
-import { jobs, stats } from "@/lib/resume";
-import { site } from "@/lib/site";
+import {
+  Heading,
+  Text,
+  Button,
+  Avatar,
+  Column,
+  Badge,
+  Row,
+  Schema,
+  Meta,
+  Line,
+} from "@once-ui-system/core";
+import { home, cv, person, baseURL, routes } from "@/resources";
+import { Projects } from "@/components/projects/Projects";
+import { Posts } from "@/components/blog/Posts";
 
-export const metadata = pageMetadata({ description: site.description, path: "/" });
+export async function generateMetadata() {
+  return Meta.generate({
+    title: home.title,
+    description: home.description,
+    baseURL: baseURL,
+    path: home.path,
+    image: home.image,
+  });
+}
 
 export default function Home() {
   return (
-    <Shell active="Home">
-      <JsonLd
-        data={{
-          "@type": "Person",
-          name: site.name,
-          url: site.url,
-          jobTitle: site.role,
-          sameAs: [site.github, site.linkedin, site.x],
+    <Column maxWidth="m" gap="xl" paddingY="12" horizontal="center">
+      <Schema
+        as="webPage"
+        baseURL={baseURL}
+        path={home.path}
+        title={home.title}
+        description={home.description}
+        image={"/og.png"}
+        author={{
+          name: person.name,
+          url: `${baseURL}${cv.path}`,
+          image: `${baseURL}${person.avatar}`,
         }}
       />
-      <section className="panel hero">
-        <h1>
-          <DotMatrix text={site.name} />
-        </h1>
-        <div className="hero-foot">
-          <p className="lead">{site.summary}</p>
-          <div>
-            <p className="where">
-              {site.location}
-              <br />
-              {site.availability}
-            </p>
-            <p className="buttons">
-              <a className="button primary" href={site.resume}>
-                Get resume
-              </a>
-              <a className="button" href={site.call}>
-                Book a call
-              </a>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="panel" aria-labelledby="scale">
-        <h2 id="scale">Built for load</h2>
-        <ul className="stats">
-          {stats.map((stat) => (
-            <li key={stat.value} className="card">
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-              <small>{stat.context}</small>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <div className="split">
-        <section className="panel" aria-labelledby="experience">
-          <h2 id="experience">Experience</h2>
-          <ul className="stack">
-            {jobs.map((job) => (
-              <li key={job.company} className="card job-short">
-                <h3>{job.role}</h3>
-                <p>{job.company}</p>
-                <small>
-                  {job.dates}, {job.place}
-                </small>
-              </li>
-            ))}
-          </ul>
-          <p className="more">
-            <Link href="/cv/">Read the full CV</Link>
-          </p>
-        </section>
-        <section className="panel" aria-labelledby="projects">
-          <h2 id="projects">Projects and open source</h2>
-          <ProjectList />
-        </section>
-      </div>
-
-      <section className="panel" aria-labelledby="writing">
-        <h2 id="writing">Writing</h2>
-        <PostList />
-      </section>
-
-      <section className="panel contact" aria-labelledby="contact">
-        <h2 id="contact">Get in touch</h2>
-        <ul className="stats">
-          <li className="card">
-            <h3>Hiring?</h3>
-            <p>Send me the role. My resume has the details.</p>
-            <p className="actions">
-              {site.emailHref ? (
-                <a href={site.emailHref}>{site.email}</a>
-              ) : (
-                <a href={site.linkedin}>Message me on LinkedIn</a>
-              )}
-            </p>
-          </li>
-          <li className="card">
-            <h3>Rather talk?</h3>
-            <p>Pick a 15-minute slot that suits you.</p>
-            <p className="actions">
-              <a href={site.call}>Book a call</a>
-            </p>
-          </li>
-          <li className="card">
-            <h3>Want to see code?</h3>
-            <p>My projects and open-source work are on GitHub.</p>
-            <p className="actions">
-              <a href={site.github}>github.com/{site.handle}</a>
-            </p>
-          </li>
-        </ul>
-      </section>
-    </Shell>
+      <Column fillWidth horizontal="center" gap="m">
+        <Column maxWidth="s" horizontal="center" align="center">
+          {home.featured.display && (
+            <Row fillWidth horizontal="center" paddingBottom="24">
+              <Badge
+                background="brand-alpha-weak"
+                paddingX="12"
+                paddingY="4"
+                onBackground="neutral-strong"
+                textVariant="label-default-s"
+                arrow={false}
+                href={home.featured.href}
+              >
+                <Row paddingY="2">{home.featured.title}</Row>
+              </Badge>
+            </Row>
+          )}
+          <Row fillWidth horizontal="center" paddingBottom="24">
+            <Heading wrap="balance" variant="display-strong-l">
+              {home.headline}
+            </Heading>
+          </Row>
+          <Row fillWidth horizontal="center" paddingBottom="24">
+            <Text wrap="balance" onBackground="neutral-weak" variant="heading-default-xl">
+              {home.subline}
+            </Text>
+          </Row>
+          <Row fillWidth horizontal="center" paddingBottom="24">
+            <Button
+              id="cv"
+              data-border="rounded"
+              href={cv.path}
+              variant="secondary"
+              size="m"
+              weight="default"
+              arrowIcon
+            >
+              <Row gap="8" vertical="center" paddingRight="4">
+                {cv.avatar.display && (
+                  <Avatar
+                    aria-hidden="true"
+                    marginRight="8"
+                    style={{ marginLeft: "-0.75rem" }}
+                    src={person.avatar}
+                    size="m"
+                  />
+                )}
+                View my CV
+              </Row>
+            </Button>
+          </Row>
+        </Column>
+      </Column>
+      <Row fillWidth horizontal="center" paddingBottom="24">
+        <Projects range={[1, 1]} />
+      </Row>
+      {routes["/blog"] && (
+        <Column fillWidth gap="24" marginBottom="l">
+          <Row fillWidth paddingRight="64">
+            <Line maxWidth={48} />
+          </Row>
+          <Row fillWidth gap="24" marginTop="40" s={{ direction: "column" }}>
+            <Row flex={1} paddingLeft="l" paddingTop="24">
+              <Heading as="h2" variant="display-strong-xs" wrap="balance">
+                Latest from the blog
+              </Heading>
+            </Row>
+            <Row flex={3} paddingX="20">
+              <Posts range={[1, 2]} columns="1" />
+            </Row>
+          </Row>
+          <Row fillWidth paddingLeft="64" horizontal="end">
+            <Line maxWidth={48} />
+          </Row>
+        </Column>
+      )}
+      <Projects range={[2]} />
+    </Column>
   );
 }

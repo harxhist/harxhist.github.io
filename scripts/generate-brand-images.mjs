@@ -1,31 +1,11 @@
-// Draws the favicon, Apple icon and link-preview image from the same dot glyphs as the headlines.
-import { readFile, writeFile } from "node:fs/promises";
+// Draws the favicon, Apple icon and link-preview image.
+import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const glyphs = JSON.parse(await readFile("src/lib/glyphs.json", "utf-8"));
-const BG = "#070a08";
-const LIT = "#4ade80";
-const UNLIT = "#17201a";
-
-function dots(word, x0, y0, step, unlit = true) {
-  let out = "";
-  [...word].forEach((char, i) => {
-    for (let y = 0; y < 7; y++) {
-      for (let x = 0; x < (i < word.length - 1 ? 6 : 5); x++) {
-        const on = glyphs[char][y][x] === "1";
-        if (!on && !unlit) continue;
-        const cx = x0 + (i * 6 + x + 0.5) * step;
-        const cy = y0 + (y + 0.5) * step;
-        out += `<circle cx="${cx}" cy="${cy}" r="${step * 0.42}" fill="${on ? LIT : UNLIT}"/>`;
-      }
-    }
-  });
-  return out;
-}
-
+const H = "M18 14h8v14h12V14h8v36h-8V35H26v15h-8z";
 const icon = (size, radius) =>
   Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64"><rect width="64" height="64" rx="${radius}" fill="${BG}"/>${dots("H", 14.5, 7.5, 7, false)}</svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64"><rect width="64" height="64" rx="${radius}" fill="#0b0b0c"/><path d="${H}" fill="#fff"/></svg>`,
   );
 
 await writeFile("src/app/icon.svg", icon(64, 14));
@@ -44,8 +24,8 @@ head.writeUInt32LE(png.length, 14);
 head.writeUInt32LE(22, 18);
 await writeFile("public/favicon.ico", Buffer.concat([head, png]));
 
-const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="${BG}"/>
-${dots("HARSH", 80, 70, 24)}${dots("RAJPUT", 80, 262, 24)}
-<text x="80" y="530" font-family="Helvetica, Arial, sans-serif" font-size="38" fill="#e8f0ea">Backend engineer</text>
-<text x="80" y="576" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#9aaa9f">Distributed systems and high-throughput infrastructure</text></svg>`;
+const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#0b0b0c"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><text x="90" y="300" font-size="112" font-weight="700" letter-spacing="-3" fill="#fff">Harsh Rajput</text>
+<text x="94" y="372" font-size="46" fill="#9b9ba1">Backend Engineer</text>
+<text x="94" y="540" font-size="30" fill="#5cc8f5">harxhist.github.io</text></g></svg>`;
 await sharp(Buffer.from(og)).png().toFile("public/og.png");
