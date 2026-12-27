@@ -48,24 +48,22 @@ export function Header() {
             zIndex={1}
           >
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
-              {routes["/"] && <ToggleButton prefixIcon="home" aria-label="Home" href="/" selected={pathname === "/"} />}
-              <Line background="neutral-alpha-medium" vert maxHeight="24" />
-              {routes["/cv"] && (
+              {routes["/"] && (
                 <>
                   <Row s={{ hide: true }}>
                     <ToggleButton
                       prefixIcon="person"
-                      href="/cv"
+                      href="/"
                       label={cv.label}
-                      selected={pathname.startsWith("/cv")}
+                      selected={pathname === "/"}
                     />
                   </Row>
                   <Row hide s={{ hide: false }}>
                     <ToggleButton
                       aria-label={cv.label}
                       prefixIcon="person"
-                      href="/cv"
-                      selected={pathname.startsWith("/cv")}
+                      href="/"
+                      selected={pathname === "/"}
                     />
                   </Row>
                 </>

@@ -130,7 +130,7 @@ export default async function Project({
       </Column>
       <Column fillWidth gap="40" horizontal="center" marginTop="40">
         <Line maxWidth="40" />
-        <Projects exclude={[post.slug]} range={[2]} />
+        <Projects exclude={[post.slug]} />
       </Column>
       <ScrollToHash />
     </Column>

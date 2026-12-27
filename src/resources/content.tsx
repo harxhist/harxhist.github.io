@@ -1,5 +1,4 @@
-import { Blog, Cv, Home, Person, ProjectsPage, Social } from "@/types";
-import { Line, Row, Text } from "@once-ui-system/core";
+import { Blog, Cv, Person, ProjectsPage, Social } from "@/types";
 
 const person: Person = {
   firstName: "Harsh",
@@ -45,37 +44,12 @@ const social: Social = [
   },
 ];
 
-const home: Home = {
+const cv: Cv = {
   path: "/",
-  image: "/og.png",
-  label: "Home",
+  label: "CV",
   title: `${person.name} – ${person.role}`,
   description:
     "Backend engineer specializing in distributed systems and high-throughput infrastructure.",
-  headline: <>Building bridges with code</>,
-  featured: {
-    display: true,
-    title: (
-      <Row gap="12" vertical="center">
-        <strong className="ml-4">Shorten</strong>{" "}
-        <Line background="brand-alpha-strong" vert height="20" />
-        <Text marginRight="4" onBackground="brand-medium">
-          Featured project
-        </Text>
-      </Row>
-    ),
-    href: "/projects/shorten",
-  },
-  subline: (
-    <>Backend engineer specializing in distributed systems and high-throughput infrastructure.</>
-  ),
-};
-
-const cv: Cv = {
-  path: "/cv",
-  label: "CV",
-  title: `CV – ${person.name}`,
-  description: `Experience, skills and education of ${person.name}, ${person.role} in ${person.location}`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -216,4 +190,4 @@ const projects: ProjectsPage = {
   description: `Projects and open-source work by ${person.name}`,
 };
 
-export { person, social, home, cv, blog, projects };
+export { person, social, cv, blog, projects };

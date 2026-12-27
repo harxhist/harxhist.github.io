@@ -27,17 +27,6 @@ export interface BasePageConfig {
   image?: `/images/${string}` | string;
 }
 
-export interface Home extends BasePageConfig {
-  image: `/images/${string}` | string;
-  headline: React.ReactNode;
-  featured: {
-    display: boolean;
-    title: React.ReactNode;
-    href: string;
-  };
-  subline: React.ReactNode;
-}
-
 export interface Cv extends BasePageConfig {
   tableOfContent: {
     display: boolean;

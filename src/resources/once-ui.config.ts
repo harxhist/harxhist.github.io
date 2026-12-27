@@ -12,7 +12,6 @@ const baseURL: string = "https://harxhist.github.io";
 
 const routes: RoutesConfig = {
   "/": true,
-  "/cv": true,
   "/projects": true,
   "/blog": true,
 };

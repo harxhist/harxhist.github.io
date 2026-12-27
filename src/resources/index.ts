@@ -2,7 +2,6 @@
 export {
   person,
   social,
-  home,
   cv,
   blog,
   projects,

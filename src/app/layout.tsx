@@ -7,15 +7,15 @@ import classNames from "classnames";
 import { Column, Flex, Meta } from "@once-ui-system/core";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { LayoutChrome, Providers } from "@/components";
-import { baseURL, fonts, style, dataStyle, home } from "@/resources";
+import { baseURL, fonts, style, dataStyle, cv } from "@/resources";
 
 export async function generateMetadata() {
   return Meta.generate({
-    title: home.title,
-    description: home.description,
+    title: cv.title,
+    description: cv.description,
     baseURL: baseURL,
-    path: home.path,
-    image: home.image,
+    path: cv.path,
+    image: "/og.png",
   });
 }
 
